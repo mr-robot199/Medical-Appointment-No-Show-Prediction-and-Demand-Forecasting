@@ -49,7 +49,7 @@ The notebooks show how each decision was reached and what was tried.
 ├── Models/                     Saved models, feature lists, metrics, risk-band evidence
 ├── Report/                     Project report (Word)
 ├── scripts/build_risk_bands.py Builds Models/no_show_risk_bands.json from the held-out test set
-└── screenshots/
+└── Screenshots/
 ```
 
 ## Setup
@@ -98,12 +98,12 @@ Prediction takes a few milliseconds (about 5 ms for feature building plus scorin
 
 ### Screenshots
 
-![Home](screenshots/01_home.png)
-![No-show predictor](screenshots/02_noshow_predictor.png)
-![Demand forecaster](screenshots/03_demand_forecaster.png)
-![Insights: no-show patterns](screenshots/04_insights_noshow.png)
-![Insights: demand patterns](screenshots/05_insights_demand.png)
-![Model performance](screenshots/06_model_performance.png)
+![Home](Screenshots/01_home.png)
+![No-show predictor](Screenshots/02_noshow_predictor.png)
+![Demand forecaster](Screenshots/03_demand_forecaster.png)
+![Insights: no-show patterns](Screenshots/04_insights_noshow.png)
+![Insights: demand patterns](Screenshots/05_insights_demand.png)
+![Model performance](Screenshots/06_model_performance.png)
 
 ## Data dictionary
 
