@@ -1,0 +1,8 @@
+-r requirements.txt
+matplotlib>=3.8
+seaborn>=0.13
+statsmodels>=0.14
+imbalanced-learn>=0.12
+lightgbm>=4.3
+jupyter>=1.0
+ipykernel>=6.29

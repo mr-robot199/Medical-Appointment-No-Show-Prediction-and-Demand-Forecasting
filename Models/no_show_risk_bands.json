@@ -1,0 +1,38 @@
+{
+  "source": "Held-out test set (20% stratified split, random_state=42) of classification_ready.csv",
+  "test_set_size": 21912,
+  "overall_no_show_rate": 0.3179,
+  "mean_model_score": 0.4456,
+  "bands": [
+    {
+      "name": "Low",
+      "low": 0.0,
+      "high": 0.3,
+      "n_test_appointments": 8700,
+      "share_of_test_set": 0.397,
+      "observed_no_show_rate": 0.0807
+    },
+    {
+      "name": "Medium",
+      "low": 0.3,
+      "high": 0.6,
+      "n_test_appointments": 3834,
+      "share_of_test_set": 0.175,
+      "observed_no_show_rate": 0.3065
+    },
+    {
+      "name": "High",
+      "low": 0.6,
+      "high": 1.0,
+      "n_test_appointments": 9378,
+      "share_of_test_set": 0.428,
+      "observed_no_show_rate": 0.5427
+    }
+  ],
+  "test_metrics_at_0.5": {
+    "f1": 0.639604,
+    "precision": 0.518459,
+    "recall": 0.834625,
+    "roc_auc": 0.784457
+  }
+}
