@@ -36,8 +36,7 @@ The notebooks show how each decision was reached and what was tried.
 ```
 ├── app.py                      Streamlit app (sidebar pages with tabs)
 ├── utils.py                    Feature builder and recursive forecaster used by the app
-├── requirements.txt                        app dependencies
-├── requirements-notebooks.txt              extra packages to re-run the notebooks
+├── requirements.txt                        all dependencies (app and notebooks)
 ├── Notebook/
 │   ├── 01_EDA.ipynb
 │   ├── 02_Time_Series_EDA.ipynb
@@ -67,7 +66,7 @@ The app loads each model from its XGBoost `.json` file in `Models/`, a format th
 
 ### Re-creating everything from the raw data
 
-Install the notebook packages first (`pip install -r requirements-notebooks.txt`), then run the notebooks in order from inside `Notebook/` (they use `../Data` and `../Models`), then rebuild the risk-band file from the project root:
+Run the notebooks in order from inside `Notebook/` (they use `../Data` and `../Models`), then rebuild the risk-band file from the project root:
 
 ```bash
 python scripts/build_risk_bands.py
