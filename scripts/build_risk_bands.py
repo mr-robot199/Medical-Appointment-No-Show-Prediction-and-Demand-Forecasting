@@ -17,6 +17,7 @@ import joblib
 import pandas as pd
 from sklearn.metrics import f1_score, precision_score, recall_score, roc_auc_score
 from sklearn.model_selection import train_test_split
+from xgboost import XGBClassifier
 
 ROOT = Path(__file__).resolve().parent.parent
 BAND_EDGES = [0.0, 0.30, 0.60, 1.0001]
@@ -28,7 +29,9 @@ X = df.drop(columns=["no_show_flag"])
 
 columns = joblib.load(ROOT / "Models" / "no_show_model_columns.joblib")
 fill_values = joblib.load(ROOT / "Models" / "no_show_imputation_values.joblib")
-model = joblib.load(ROOT / "Models" / "no_show_model.joblib")
+# Load from the version-independent JSON file (the joblib copy is only a backup)
+model = XGBClassifier()
+model.load_model(str(ROOT / "Models" / "no_show_model.json"))
 
 # Same split as the classification notebook
 _, X_test, _, y_test = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)

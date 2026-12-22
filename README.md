@@ -26,7 +26,7 @@ The notebooks show how each decision was reached and what was tried.
 ## Data notes found during the analysis
 
 - **Unreliable end of the series.** From 3 April 2021 daily volume collapses to single digits for the remaining 40 days. This looks like an incomplete export, so the series is cut at 2 April 2021 before any modelling (`Notebook/05_Demand_Forecasting.ipynb`, Step 2.1). The five days just before the cut (29 Mar – 2 Apr) are unusually high; they are kept, and the notebook shows how much they affect the scores (R² 0.204 → 0.354 without them).
-- **`place`.** The column has 26,289 distinct values. Only 11 city names are clearly real; the rest are unrecognised values, so the model uses 11 city indicators plus a "missing" flag and does not lump the rest into a catch-all category. The brief mentions 13 cities, but only 11 can be identified in the data.
+- **`place`.** The column has 26,289 distinct values. Only 11 city names are clearly real; the rest are unrecognised values, so the model uses 11 city indicators plus a "missing" flag and does not lump the rest into a catch-all category.
 - **`storm_day_before`.** The flag is set on about 94% of appointments and varies between appointments on the same date, so it is used as supplied and its meaning is uncertain. The app defaults it to the most common value.
 - **No leakage.** Age and weather are imputed with medians from the training split only; lag features use `shift(1)`; the forecast split is chronological (85/15).
 - **Imbalance.** Class weighting (`scale_pos_weight`) is used. SMOTE was tested and rejected (train F1 0.81 vs. test 0.59).
@@ -36,14 +36,14 @@ The notebooks show how each decision was reached and what was tried.
 ```
 ├── app.py                      Streamlit app (sidebar pages with tabs)
 ├── utils.py                    Feature builder and recursive forecaster used by the app
-├── requirements.txt                        all dependencies (app and notebooks)
+├── requirements.txt            all dependencies (app and notebooks)
 ├── Notebook/
 │   ├── 01_EDA.ipynb
 │   ├── 02_Time_Series_EDA.ipynb
 │   ├── 03_Cleaning_Preprocessing.ipynb     writes the cleaned datasets
 │   ├── 04_Classification_Model.ipynb       trains and saves the classifier
 │   ├── 05_Demand_Forecasting.ipynb         trains and saves the forecasters
-│   └── 06_Supplementary_Checks.ipynb       validation-threshold, LightGBM, prior-rate, chronological-split and app-flag checks
+│   └── 06_Supplementary_Checks.ipynb       validation-threshold, LightGBM, prior-rate, chronological-split and app-flag and place-encoding checks
 ├── Data/                       Raw data and the cleaned datasets
 ├── Models/                     Saved models, feature lists, metrics, risk-band evidence
 ├── Report/                     Project report (Word)
@@ -62,11 +62,11 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-The app loads each model from its XGBoost `.json` file in `Models/`, a format that works across XGBoost versions. The `.joblib` copies (trained with XGBoost 3.4.1) are kept as a backup and are only used if a `.json` file is missing.
+The app loads each model from its `.joblib` file in `Models/` (trained with XGBoost 3.4.1). If a `.joblib` file is missing or cannot be read, for example under a different XGBoost version, it automatically falls back to the `.json` copy of the same model, a format that works across XGBoost versions.
 
 ### Re-creating everything from the raw data
 
-Run the notebooks in order from inside `Notebook/` (they use `../Data` and `../Models`), then rebuild the risk-band file from the project root:
+Install the packages first (`pip install -r requirements.txt`), then run the notebooks in order from inside `Notebook/` (they use `../Data` and `../Models`), then rebuild the risk-band file from the project root:
 
 ```bash
 python scripts/build_risk_bands.py
@@ -102,7 +102,9 @@ Prediction takes a few milliseconds (about 5 ms for feature building plus scorin
 ![Demand forecaster](Screenshots/03_demand_forecaster.png)
 ![Insights: no-show patterns](Screenshots/04_insights_noshow.png)
 ![Insights: demand patterns](Screenshots/05_insights_demand.png)
+![Insights: outreach scenario](Screenshots/07_outreach_scenario.png)
 ![Model performance](Screenshots/06_model_performance.png)
+![Model performance: demand models](Screenshots/08_model_performance_demand.png)
 
 ## Data dictionary
 

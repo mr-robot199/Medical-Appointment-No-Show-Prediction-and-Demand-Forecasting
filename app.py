@@ -48,15 +48,15 @@ st.markdown(
 # Loading (cached)
 # ---------------------------------------------------------------------------
 def load_xgb(stem: str, kind: str):
-    """Load an XGBoost model from its version-independent JSON file.
-    Falls back to the joblib copy only if the JSON file is missing."""
+    """Load a saved XGBoost model: the joblib file first, with the version-independent JSON copy
+    as an automatic fallback if the joblib file is missing or cannot be read."""
     from xgboost import XGBClassifier, XGBRegressor
-    json_path = MODELS / f"{stem}.json"
-    if json_path.exists():
+    try:
+        return joblib.load(MODELS / f"{stem}.joblib")
+    except Exception:
         model = XGBClassifier() if kind == "classifier" else XGBRegressor()
-        model.load_model(str(json_path))
+        model.load_model(str(MODELS / f"{stem}.json"))
         return model
-    return joblib.load(MODELS / f"{stem}.joblib")
 
 
 @st.cache_resource(show_spinner=False)
