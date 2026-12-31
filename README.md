@@ -17,7 +17,7 @@ Two models and one Streamlit app for an outpatient rehabilitation clinic in sout
 Both forecasting targets and the F1 target are **not met**. Why, in short:
 
 - **Classification.** The dataset has no patient ID, booking date or lead time, so the features that usually help most in no-show models cannot be built. LightGBM tied XGBoost, adding city-level prior no-show rates did not help, and choosing the threshold on a validation set gave the same F1 (all reproduced in `Notebook/06_Supplementary_Checks.ipynb`). Two other public attempts on this dataset ended in the same range (F1 about 0.55–0.64). This is evidence that the data limits performance, not proof that 0.70 is impossible.
-- **Forecasting.** Daily counts are very irregular (standard deviation about equal to the mean, some days with 1–5 appointments). MAPE divides by the actual count, so those days produce enormous percentage errors; even on days with 50+ appointments MAPE is about 59%. A weather-aware version scores better (R² 0.323) but uses the weather that actually occurred, which would not be known in advance, so it is a benchmark and not the deployed model.
+- **Forecasting.** Daily counts are very irregular (standard deviation about equal to the mean, some days with 1–5 appointments). MAPE divides by the actual count, so those days produce enormous percentage errors; even on days with 50+ appointments MAPE is about 59%. A weather-aware version scores better (R² 0.323) but uses the weather that actually occurred, which would not be known in advance, so it is a benchmark and not the deployed model. Ten approaches are compared one day ahead on the same 68 test days (naive baselines, XGBoost, SARIMA with fixed and `auto_arima` orders, SARIMAX and Prophet); the best no-weather SARIMA reaches R² 0.299 against 0.204 for XGBoost, a gap that reverses when the last five days are left out, so none is clearly better and XGBoost is kept for its multi-day forecasts.
 
 Limits of the evaluation: the final classifier was chosen by test-set F1 (candidates differed by 0.0003), so the test scores are not a single untouched evaluation; a validation-set re-check in `Notebook/06_Supplementary_Checks.ipynb` gives the same F1. The app also rebuilds the under-12, over-60 and companion flags from age, which only approximates the stored flags (F1 0.640 → 0.637 in that notebook).
 
@@ -25,11 +25,11 @@ The notebooks show how each decision was reached and what was tried.
 
 ## Data notes found during the analysis
 
-- **Unreliable end of the series.** From 3 April 2021 daily volume collapses to single digits for the remaining 40 days. This looks like an incomplete export, so the series is cut at 2 April 2021 before any modelling (`Notebook/05_Demand_Forecasting.ipynb`, Step 2.1). The five days just before the cut (29 Mar – 2 Apr) are unusually high; they are kept, and the notebook shows how much they affect the scores (R² 0.204 → 0.354 without them).
+- **Unreliable end of the series.** From 3 April 2021 daily volume collapses to single digits for the remaining 40 days. This looks like an incomplete export, so the series is cut at 2 April 2021 before any modelling (found in `Notebook/02_Time_Series_EDA.ipynb`, Step 5; applied in `Notebook/05_Demand_Forecasting.ipynb`, Step 2). The five days just before the cut (29 Mar – 2 Apr) are unusually high; they are kept, and the notebook shows how much they affect the scores (R² 0.204 → 0.354 without them).
 - **`place`.** The column has 26,289 distinct values. Only 11 city names are clearly real; the rest are unrecognised values, so the model uses 11 city indicators plus a "missing" flag and does not lump the rest into a catch-all category.
 - **`storm_day_before`.** The flag is set on about 94% of appointments and varies between appointments on the same date, so it is used as supplied and its meaning is uncertain. The app defaults it to the most common value.
 - **No leakage.** Age and weather are imputed with medians from the training split only; lag features use `shift(1)`; the forecast split is chronological (85/15).
-- **Imbalance.** Class weighting (`scale_pos_weight`) is used. SMOTE was tested and rejected (train F1 0.81 vs. test 0.59).
+- **Imbalance.** Class weighting (`scale_pos_weight`) is used. SMOTE was tested and rejected (train F1 0.81 vs. test 0.58).
 
 ## Project structure
 
@@ -42,7 +42,7 @@ The notebooks show how each decision was reached and what was tried.
 │   ├── 02_Time_Series_EDA.ipynb
 │   ├── 03_Cleaning_Preprocessing.ipynb     writes the cleaned datasets
 │   ├── 04_Classification_Model.ipynb       trains and saves the classifier
-│   ├── 05_Demand_Forecasting.ipynb         trains and saves the forecasters
+│   ├── 05_Demand_Forecasting.ipynb         compares ten forecasting approaches, then trains and saves the forecasters
 │   └── 06_Supplementary_Checks.ipynb       validation-threshold, LightGBM, prior-rate, chronological-split and app-flag and place-encoding checks
 ├── Data/                       Raw data and the cleaned datasets
 ├── Models/                     Saved models, feature lists, metrics, risk-band evidence

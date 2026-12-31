@@ -139,7 +139,7 @@ def risk_gauge(score: float) -> go.Figure:
                "steps": [{"range": [0, 30], "color": "#bfe5c8"},
                          {"range": [30, 60], "color": "#f3e3a6"},
                          {"range": [60, 100], "color": "#f1b5b3"}]}))
-    fig.update_layout(height=260, margin=dict(l=20, r=20, t=50, b=10))
+    fig.update_layout(height=260, margin=dict(l=40, r=40, t=50, b=10))
     return fig
 
 
@@ -479,8 +479,8 @@ def page_insights():
         fig.update_layout(height=340, margin=dict(l=10, r=10, t=10, b=10), legend=dict(orientation="h", y=1.1),
                           yaxis_title="Appointments per day")
         st.plotly_chart(fig, width="stretch")
-        st.caption("Weekday patterns are the only seasonality the data supports: Sundays are quietest. Monthly totals "
-                   "swing too much between 2020 and 2021 to show a repeating monthly or yearly pattern.")
+        st.caption("Weekday patterns are the only seasonality the data supports: Sundays are quietest. With about 15 "
+                   "months of history, a monthly or yearly pattern can neither be confirmed nor ruled out.")
 
     with t3:
         st.markdown("**What if outreach targeted the High-risk band?**")
